@@ -5,8 +5,8 @@ require 'cfonb'
 describe CFONB::Sequence do
   subject(:sequence) do
     described_class.new(CFONB::LineParser.parse(lines[0]))
-      .tap { _1.details << CFONB::LineParser::SequenceDetail.new(lines[1]) }
-      .tap { _1.merge_total(CFONB::LineParser.parse(lines[2])) }
+                   .tap { _1.details << CFONB::LineParser::SequenceDetail.new(lines[1]) }
+                   .tap { _1.merge_total(CFONB::LineParser.parse(lines[2])) }
   end
 
   let(:lines) { File.read('spec/files/sequences.txt').lines.map(&:chomp).values_at(2, 3, 6) }

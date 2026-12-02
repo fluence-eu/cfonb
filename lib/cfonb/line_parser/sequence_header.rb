@@ -8,7 +8,7 @@ module CFONB
         ['previous_file_date', (10..15)],
         ['currency_indicator', 16],
         ['scale', 17, proc { _1.empty? ? nil : _1.to_i }],
-        ['currency', (18..20), proc { _1.empty? ? nil : _1 }],
+        ['currency', (18..20), proc { _1.empty? ? nil : _1 }]
       ].freeze
 
       attr_reader(*DICTIONARY.map(&:first))

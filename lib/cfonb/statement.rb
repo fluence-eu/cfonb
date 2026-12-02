@@ -35,7 +35,7 @@ module CFONB
       [
         begin_raw,
         operations.map(&:raw),
-        end_raw,
+        end_raw
       ].join("\n")
     end
   end

@@ -11,7 +11,7 @@ module CFONB
       PREVIOUS_BALANCE_CODE = '01',
       OPERATION_CODE = '04',
       OPERATION_DETAIL_CODE = '05',
-      NEW_BALANCE_CODE = '07',
+      NEW_BALANCE_CODE = '07'
     ].freeze
 
     def parse(optimistic: false)

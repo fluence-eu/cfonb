@@ -20,7 +20,7 @@ module CFONB
         ['market_fees', (154..173), DECIMAL],
         ['settlement_currency', (174..176)],
         ['net_amount', (177..196), DECIMAL],
-        ['exchange_rate', (218..239), DECIMAL],
+        ['exchange_rate', (218..239), DECIMAL]
       ].freeze
 
       attr_reader(*DICTIONARY.map(&:first))

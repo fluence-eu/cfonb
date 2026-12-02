@@ -58,7 +58,7 @@ describe CFONB::SequenceParser do
           [
             ['34', lines[3]],
             ['35', lines[4]],
-            ['34', lines[5]],
+            ['34', lines[5]]
           ],
         )
       end
@@ -90,7 +90,7 @@ describe CFONB::SequenceParser do
             CFONB::LineParser::TradeDetail,
             CFONB::LineParser::TradeComplementDetail,
             CFONB::LineParser::TradeDetail,
-            CFONB::LineParser::TradeComplementDetail,
+            CFONB::LineParser::TradeComplementDetail
           ],
         )
       end
@@ -137,8 +137,8 @@ describe CFONB::SequenceParser do
     context 'with a non UTF-8 encoded input' do
       let(:input) do
         File.read('spec/files/sequences.txt')
-          .sub('ACME HOLDING ', 'SOCIÉTÉ ACME ')
-          .encode(Encoding::ISO_8859_1)
+            .sub('ACME HOLDING ', 'SOCIÉTÉ ACME ')
+            .encode(Encoding::ISO_8859_1)
       end
 
       it 'reads characters without transcoding' do
@@ -157,40 +157,40 @@ describe CFONB::SequenceParser do
     {
       'sequences_invalid_line_length' => [
         CFONB::InvalidLineLengthError,
-        'Line 2: 239 characters, expected 240',
+        'Line 2: 239 characters, expected 240'
       ],
       'sequences_detail_outside_sequence' => [
         CFONB::UnstartedSequenceError,
-        "Line 1: record '34' outside a sequence",
+        "Line 1: record '34' outside a sequence"
       ],
       'sequences_total_outside_sequence' => [
         CFONB::UnstartedSequenceError,
-        'Line 3: total record outside a sequence',
+        'Line 3: total record outside a sequence'
       ],
       'sequences_header_in_open_sequence' => [
         CFONB::UnfinishedSequenceError,
-        'Line 2: header record while the sequence started on line 1 is not closed',
+        'Line 2: header record while the sequence started on line 1 is not closed'
       ],
       'sequences_unterminated_sequence' => [
         CFONB::UnfinishedSequenceError,
-        'Line 3: sequence not closed at end of file',
+        'Line 3: sequence not closed at end of file'
       ],
       'sequences_invalid_sequence_number' => [
         CFONB::InvalidSequenceNumberError,
-        "Line 3: sequence number '000004', expected '000003'",
+        "Line 3: sequence number '000004', expected '000003'"
       ],
       'sequences_mismatched_total' => [
         CFONB::MismatchedSequenceTotalError,
-        'Line 2: total record differs from its header on bank, account',
+        'Line 2: total record differs from its header on bank, account'
       ],
       'sequences_invalid_date' => [
         CFONB::ParserError,
-        "Line 2: Invalid date '310226' for line 310226",
+        "Line 2: Invalid date '310226' for line 310226"
       ],
       'sequences_invalid_record_count' => [
         CFONB::ParserError,
-        "Line 2: Invalid record count '00000000000A'",
-      ],
+        "Line 2: Invalid record count '00000000000A'"
+      ]
     }.each do |file, (error, message)|
       context "with #{file}.txt" do
         let(:input) { File.read("spec/files/#{file}.txt") }

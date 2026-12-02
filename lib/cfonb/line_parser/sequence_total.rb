@@ -6,7 +6,7 @@ module CFONB
       DICTIONARY = [
         *ENVELOPE_DICTIONARY,
         ['date', (10..15), proc { |value, instance| instance.send(:parse_date, value) }],
-        ['record_count', (128..139), proc { |value, instance| instance.send(:parse_record_count, value) }],
+        ['record_count', (128..139), proc { |value, instance| instance.send(:parse_record_count, value) }]
       ].freeze
 
       attr_reader(*DICTIONARY.map(&:first))

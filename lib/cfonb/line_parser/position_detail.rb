@@ -22,7 +22,7 @@ module CFONB
         ['price_date', (168..175), ISO_DATE],
         ['nominal', (176..195), DECIMAL],
         ['exchange_rate', (196..215), DECIMAL],
-        ['security_currency', (220..222), BLANK_TO_NIL],
+        ['security_currency', (220..222), BLANK_TO_NIL]
       ].freeze
 
       attr_reader(*DICTIONARY.map(&:first))

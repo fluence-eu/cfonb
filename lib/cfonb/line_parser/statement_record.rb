@@ -10,7 +10,7 @@ module CFONB
         ['currency', (16..18)],
         ['scale', 19, proc { _1.to_i }], # rubocop:disable Style/SymbolProc
         ['account', (21..31)],
-        ['date', (34..39), proc { |value, instance| instance.send(:parse_date, value) }],
+        ['date', (34..39), proc { |value, instance| instance.send(:parse_date, value) }]
       ].freeze
 
       attr_reader(*BASE_DICTIONARY.map(&:first))
