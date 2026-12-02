@@ -37,7 +37,7 @@ module CFONB
       [
         header_line,
         *details.map(&:body),
-        total_line,
+        total_line
       ].join("\n")
     end
   end

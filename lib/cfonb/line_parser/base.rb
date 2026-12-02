@@ -27,7 +27,7 @@ module CFONB
         'P' => { sign: -1, value: '7' },
         'Q' => { sign: -1, value: '8' },
         'R' => { sign: -1, value: '9' },
-        '}' => { sign: -1, value: '0' },
+        '}' => { sign: -1, value: '0' }
       }.transform_values(&:freeze).freeze
 
       attr_reader :body
