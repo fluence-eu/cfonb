@@ -14,6 +14,4 @@ Gem::Specification.new do |s|
   s.add_development_dependency('license_finder')
   s.add_development_dependency('rspec')
   s.add_development_dependency('ruboclean')
-  s.add_development_dependency('rubocop')
-  s.add_development_dependency('rubocop-rspec')
 end
