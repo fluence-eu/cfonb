@@ -137,8 +137,8 @@ describe CFONB::SequenceParser do
     context 'with a non UTF-8 encoded input' do
       let(:input) do
         File.read('spec/files/sequences.txt')
-          .sub('ACME HOLDING ', 'SOCIÉTÉ ACME ')
-          .encode(Encoding::ISO_8859_1)
+            .sub('ACME HOLDING ', 'SOCIÉTÉ ACME ')
+            .encode(Encoding::ISO_8859_1)
       end
 
       it 'reads characters without transcoding' do

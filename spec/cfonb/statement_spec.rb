@@ -5,8 +5,8 @@ require 'cfonb'
 describe CFONB::Statement do
   subject(:statement) do
     described_class.new(begin_line)
-      .tap { _1.operations << operation }
-      .tap { _1.merge_new_balance(end_line) }
+                   .tap { _1.operations << operation }
+                   .tap { _1.merge_new_balance(end_line) }
   end
 
   let(:operation) do
